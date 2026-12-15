@@ -62,9 +62,14 @@ ninja -C build
 
 ## 成品文件在哪
 
-- Releases：`vitaflux-0.0.5-zhCN.zip`（含中文 `INSTALL.txt`、`LICENSE`、`汉化说明.md` 与 `ur0` 目录结构），另有单文件版本的三个模块
-- 仓库内 `dist/` 目录：与 Release 完全相同的成品，方便直接取用
-- 三个模块的用途：`vitaflux.skprx` 内核模块（引导段 `*KERNEL`）、`vitaflux_settings.suprx` 设置页（`*NPXS10015`）、`vitaflux.suprx` 快捷菜单插件（放 `ur0:QuickMenuReborn/`）
+编译好的文件在 **Releases → `v0.0.5-zhCN`**：
+
+- `vitaflux-0.0.5-zhCN.zip`：推荐，解压后含中文 `INSTALL.txt`、`LICENSE`、`汉化说明.md` 与完整 `ur0` 目录结构
+- `vitaflux.skprx`、`vitaflux_settings.suprx`、`vitaflux.suprx`：单文件版本，方便直接覆盖
+
+三个模块的用途：`vitaflux.skprx` 为内核模块（引导段 `*KERNEL`），`vitaflux_settings.suprx` 提供设置页（`*NPXS10015`），`vitaflux.suprx` 为快捷菜单插件（放 `ur0:QuickMenuReborn/`）。
+
+源码即本仓库 `zh-CN` 分支；修改文本后运行 `python tools/gen_settings_xml.py` 重新生成设置页头文件，再按上文编译即可，成品不入库（上游 `.gitignore` 已忽略 `build/`、`dist/`）。
 
 ## 许可与致谢
 
