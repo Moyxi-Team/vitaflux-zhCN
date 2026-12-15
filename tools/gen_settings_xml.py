@@ -7,12 +7,12 @@ from pathlib import Path
 
 KEY = "/CONFIG/VITAFLUX/"
 KELVINS = list(range(4000, 1899, -100))
-DIMS = [(0, "Off"), (50, "5%"), (100, "10%"), (150, "15%"), (250, "25%"), (400, "40%")]
+DIMS = [(0, "关闭"), (50, "5%"), (100, "10%"), (150, "15%"), (250, "25%"), (400, "40%")]
 TIMES = list(range(0, 1440, 15))
-TRANSITIONS = [(0, "Instant"), (10, "10 min"), (20, "20 min"), (30, "30 min"), (45, "45 min"), (60, "1 hour"), (90, "1.5 hours")]
-MODES = [(0, "Always on (24/7)"), (1, "Custom schedule")]
-BACKLIGHTS = [(1000, "Normal"), (800, "-20%"), (650, "-35%"), (500, "-50%"), (350, "-65%")]
-TONES = [(0, "Natural (f.lux)"), (100, "Amber (phone-style)"), (200, "Sunset (deep orange)"), (300, "Ember (red-orange)"), (400, "Red (darkroom)")]
+TRANSITIONS = [(0, "立即"), (10, "10 分钟"), (20, "20 分钟"), (30, "30 分钟"), (45, "45 分钟"), (60, "1 小时"), (90, "1.5 小时")]
+MODES = [(0, "常开（全天）"), (1, "自定义时间表")]
+BACKLIGHTS = [(1000, "正常"), (800, "-20%"), (650, "-35%"), (500, "-50%"), (350, "-65%")]
+TONES = [(0, "自然（f.lux）"), (100, "琥珀（手机风格）"), (200, "日落（深橙）"), (300, "余烬（红橙）"), (400, "红（暗房）")]
 
 def a(**kw):
     return " ".join(f"{k}={quoteattr(str(v))}" for k, v in kw.items())
@@ -32,18 +32,18 @@ def lst(key, title, items, desc=None):
 def hhmm(m): return f"{m//60:02d}:{m%60:02d}"
 
 xml = "\n".join([
-    f'<setting_list {a(id="vitaflux_settings", title="vitaflux", icon="tex_spanner")}>',
-    toggle("enabled", "Night Light", "Same switch as in the Quick Menu (hold the PS button)."),
-    lst("mode", "Mode", MODES, "Always on keeps it warm 24/7. Custom schedule follows the times below."),
-    lst("kelvin", "Colour temperature", [(k, f"{k} K") for k in KELVINS], "Also on the Quick Menu slider. Lower is warmer."),
-    lst("tone", "Tone", TONES, "From mild to strong: each step cuts more green and blue. The Quick Menu tone slider can also go in between."),
-    lst("backlight", "Night backlight", BACKLIGHTS, "Lowers the LCD backlight below the normal minimum while Night Light is on (PS Vita 2000)."),
-    lst("dim", "Dim as it gets warmer", DIMS, "Lowers screen brightness along with the colour temperature."),
-    f'  <label {a(id="nl_schedule_label", title="Custom schedule")}/>',
-    lst("on_min", "Turn on at", [(m, hhmm(m)) for m in TIMES]),
-    lst("off_min", "Turn off at", [(m, hhmm(m)) for m in TIMES]),
-    lst("transition_min", "Transition", TRANSITIONS, "How long it takes to warm up or cool down at each end."),
-    toggle("apply_at_boot", "Restore after restart", "Turns Night Light back on about 15 seconds after the system starts."),
+    f'<setting_list {a(id="vitaflux_settings", title="夜间护眼", icon="tex_spanner")}>',
+    toggle("enabled", "夜间护眼", "与快捷菜单（长按 PS 键）中的开关同步。"),
+    lst("mode", "模式", MODES, "常开模式全天保持暖色；自定义时间表按下述时间生效。"),
+    lst("kelvin", "色温", [(k, f"{k} K") for k in KELVINS], "也可在快捷菜单滑块调节，数值越低越暖。"),
+    lst("tone", "色调", TONES, "从柔和到强烈，每一档进一步削减绿光与蓝光；快捷菜单的色调滑块可取中间值。"),
+    lst("backlight", "夜间背光", BACKLIGHTS, "夜间护眼开启时把 LCD 背光降到常规最低值以下（仅 PS Vita 2000）。"),
+    lst("dim", "越暖越暗", DIMS, "随色温变暖同步降低屏幕亮度。"),
+    f'  <label {a(id="nl_schedule_label", title="自定义时间表")}/>',
+    lst("on_min", "开启时间", [(m, hhmm(m)) for m in TIMES]),
+    lst("off_min", "关闭时间", [(m, hhmm(m)) for m in TIMES]),
+    lst("transition_min", "过渡时长", TRANSITIONS, "色温在两端的升温/降温过程持续多久。"),
+    toggle("apply_at_boot", "重启后恢复", "系统启动约 15 秒后自动重新开启夜间护眼。"),
     "</setting_list>",
 ]) + "\n"
 

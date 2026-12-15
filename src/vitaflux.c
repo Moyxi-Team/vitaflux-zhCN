@@ -545,8 +545,8 @@ int module_start(SceSize args, const void *argp) {
         }
         if (ok) {
             QuickMenuRebornSetWidgetLabel(TITLE_ID, "vitaflux");
-            QuickMenuRebornSetWidgetLabel(DETAIL_ID, "Intensity");
-            QuickMenuRebornSetWidgetLabel(TONE_LABEL_ID, "Tone");
+            QuickMenuRebornSetWidgetLabel(DETAIL_ID, "强度");
+            QuickMenuRebornSetWidgetLabel(TONE_LABEL_ID, "色调");
             QuickMenuRebornAssignOnLoadHandler(on_title_load, TITLE_ID);
             QuickMenuRebornAssignOnLoadHandler(on_detail_load, DETAIL_ID);
             QuickMenuRebornAssignOnLoadHandler(on_slider_load, SLIDER_ID);

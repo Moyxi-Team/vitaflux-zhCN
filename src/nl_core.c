@@ -387,8 +387,8 @@ void nl_format_hhmm(int m, char out[6]) {
 void nl_label_title(const nl_config *c, char *buf, size_t size) {
     if (!size) return;
     sbuf b = {buf, size, 0};
-    if (!c->enabled) put_s(&b, "vitaflux: Off");
-    else if (c->mode == NL_MODE_ALWAYS) put_s(&b, "vitaflux: On");
+    if (!c->enabled) put_s(&b, "vitaflux: 关");
+    else if (c->mode == NL_MODE_ALWAYS) put_s(&b, "vitaflux: 开");
     else {
         char a[6], z[6];
         nl_format_hhmm(c->on_min, a);
@@ -404,18 +404,18 @@ void nl_label_title(const nl_config *c, char *buf, size_t size) {
 void nl_label_detail(const nl_config *c, int now_kelvin, char *buf, size_t size) {
     if (!size) return;
     sbuf b = {buf, size, 0};
-    put_s(&b, "Intensity  ");
+    put_s(&b, "强度  ");
     put_i(&b, c->kelvin);
     put_s(&b, " K");
     if (c->dim > 0) {
-        put_s(&b, ", dims ");
+        put_s(&b, "，变暗 ");
         put_i(&b, c->dim / 10);
         put_s(&b, "%");
     }
     if (c->enabled && c->mode == NL_MODE_SCHEDULE && now_kelvin > 0 && now_kelvin != c->kelvin) {
-        put_s(&b, "  (now ");
+        put_s(&b, "  （当前 ");
         put_i(&b, now_kelvin);
-        put_s(&b, " K)");
+        put_s(&b, " K）");
     }
     *b.p = 0;
 }
@@ -435,7 +435,7 @@ float nl_tone_to_raw(int tone, float full_scale) {
 }
 
 const char *nl_tone_name(int tone) {
-    static const char *const names[] = {"Natural", "Amber", "Sunset", "Ember", "Red"};
+    static const char *const names[] = {"自然", "琥珀", "日落", "余烬", "红"};
     tone = clampi(tone, NL_TONE_NATURAL, NL_TONE_RED);
     return names[(tone + NL_TONE_STEP / 2) / NL_TONE_STEP];
 }
@@ -443,7 +443,7 @@ const char *nl_tone_name(int tone) {
 void nl_label_tone(const nl_config *c, char *buf, size_t size) {
     if (!size) return;
     sbuf b = {buf, size, 0};
-    put_s(&b, "Tone  ");
+    put_s(&b, "色调  ");
     put_s(&b, nl_tone_name(c->tone));
     *b.p = 0;
 }
