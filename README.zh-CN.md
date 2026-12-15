@@ -60,6 +60,12 @@ ninja -C build
 
 设置页文本改动后，先运行 `python tools/gen_settings_xml.py` 重新生成 `src/settings_menu.h`，再编译；不要手改生成文件。
 
+## 成品文件在哪
+
+- Releases：`vitaflux-0.0.5-zhCN.zip`（含中文 `INSTALL.txt`、`LICENSE`、`汉化说明.md` 与 `ur0` 目录结构），另有单文件版本的三个模块
+- 仓库内 `dist/` 目录：与 Release 完全相同的成品，方便直接取用
+- 三个模块的用途：`vitaflux.skprx` 内核模块（引导段 `*KERNEL`）、`vitaflux_settings.suprx` 设置页（`*NPXS10015`）、`vitaflux.suprx` 快捷菜单插件（放 `ur0:QuickMenuReborn/`）
+
 ## 许可与致谢
 
 代码与许可沿用上游（见 `LICENSE`）。汉化仅覆盖界面文本，版权归原作者 [originalflava](https://github.com/originalflava) 所有。问题反馈：与原版功能相关的问题请提交到上游仓库；汉化文本、乱码、翻译用词问题请提交到本仓库。
