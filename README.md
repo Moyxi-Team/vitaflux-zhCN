@@ -1,3 +1,5 @@
+> **简体中文汉化分支**：本仓库是上游 [originalflava/vitaflux](https://github.com/originalflava/vitaflux) 的汉化 fork，只翻译界面文本，功能与参数保持上游原样。中文说明见 **[README.zh-CN.md](README.zh-CN.md)**，成品见 Releases。
+
 <p align="center">
   <img src="docs/vitaflux.png" width="420" alt="vitaflux: a PS Vita with a warm sunset on screen">
 </p>

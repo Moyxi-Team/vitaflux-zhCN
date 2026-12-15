@@ -76,5 +76,6 @@ static const char nl_settings_fragment[] =
 
 #endif
 """
-Path(__file__).resolve().parent.parent.joinpath("src", "settings_menu.h").write_text(hdr)
+# PS Vita 的设置菜单 XML 必须为 UTF-8；Windows 默认编码（GBK）会导致中文乱码
+Path(__file__).resolve().parent.parent.joinpath("src", "settings_menu.h").write_text(hdr, encoding="utf-8")
 print(f"fragment {len(xml)} bytes")

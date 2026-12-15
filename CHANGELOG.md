@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.5-zhCN (简体中文汉化)
+
+基于上游 v0.0.5（`06880a7`）。只改界面文本，不改功能。
+
+- 系统设置页（`src/settings_menu.h`，由 `tools/gen_settings_xml.py` 生成）：全部分类、条目与说明文字汉化
+- 快捷菜单：开关、强度与色调滑块标签、状态提示汉化（`src/nl_core.c`、`src/vitaflux.c`）
+- 修正设置菜单生成脚本的编码：固定 UTF-8 输出，避免 Windows 下写出 GBK 导致 PS Vita 端中文乱码
+- 新增中文说明 `README.zh-CN.md`，并在 Releases 提供可直接安装的成品包
+
 ## 0.0.5
 
 - Quick Menu: if QuickMenuReborn can't create the entries, vitaflux now logs
